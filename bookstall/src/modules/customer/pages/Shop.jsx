@@ -372,7 +372,7 @@ const Shop = () => {
       try {
         const user = JSON.parse(localStorage.getItem("user"));
         const res = await axios.get(
-          `http://localhost:3008/cart/customer/${user._id}`
+          `bookstall-92fl.vercel.app/cart/customer/${user._id}`
         );
         setCartItems(res.data);
         setLoading(false);
@@ -391,7 +391,7 @@ const Shop = () => {
 
   const handleDelete = async (id) => {
     try {
-      await axios.delete(`http://localhost:3008/cart/${id}`);
+      await axios.delete(`bookstall-92fl.vercel.app/cart/${id}`);
       setCartItems(cartItems.filter((item) => item._id !== id));
     } catch (err) {
       console.error("Error deleting item:", err);
@@ -401,7 +401,7 @@ const Shop = () => {
   const handleQuantityChange = async (id, newQuantity) => {
     if (newQuantity < 1) return;
     try {
-      const res = await axios.put(`http://localhost:3008/cart/${id}`, {
+      const res = await axios.put(`bookstall-92fl.vercel.app/cart/${id}`, {
         quantity: newQuantity,
       });
       setCartItems(

@@ -43,7 +43,7 @@ function StockManagement() {
   const [bookList, setBookList] = useState([]);
 
   useEffect(() => {
-    axios.get("http://localhost:3008/books")
+    axios.get("bookstall-92fl.vercel.app/books")
       .then(res => setBookList(res.data))
       .catch(err => console.log(err));
   }, []);
@@ -56,13 +56,13 @@ function StockManagement() {
 
     try {
       await axios.put(
-        `http://localhost:3008/books/update-stock/${selectedBook}`,
+        `bookstall-92fl.vercel.app/books/update-stock/${selectedBook}`,
         { stock: Number(stock) }
       );
 
       alert("Stock updated successfully");
 
-      const updated = await axios.get("http://localhost:3008/books");
+      const updated = await axios.get("bookstall-92fl.vercel.app/books");
       setBookList(updated.data);
 
       setSelectedBook("");

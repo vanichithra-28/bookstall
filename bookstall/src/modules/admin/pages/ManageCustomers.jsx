@@ -49,7 +49,7 @@ function ManageCustomers() {
   useEffect(() => {
     const fetchCustomers = async () => {
       try {
-        const res = await axios.get("http://localhost:3008/customers/customer");
+        const res = await axios.get("bookstall-92fl.vercel.app/customers/customer");
         setCustomers(res.data);
       } catch (error) {
         console.error("Error fetching customers:", error);
@@ -61,7 +61,7 @@ function ManageCustomers() {
   const handleStatus = async (id, newStatus) => {
     try {
       const res = await axios.put(
-        `http://localhost:3008/customers/${id}/status`,
+        `bookstall-92fl.vercel.app/customers/${id}/status`,
         { status: newStatus }
       );
       setCustomers(customers.map(c => c._id === id ? res.data : c));

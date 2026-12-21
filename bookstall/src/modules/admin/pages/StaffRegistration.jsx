@@ -58,7 +58,7 @@ const StaffRegistration = () => {
   useEffect(() => {
     const fetchStaff = async () => {
       try {
-        const res = await axios.get("http://localhost:3008/customers/staff");
+        const res = await axios.get("bookstall-92fl.vercel.app/customers/staff");
         setStaffList(res.data);
       } catch (error) {
         console.error(error);
@@ -85,7 +85,7 @@ const StaffRegistration = () => {
     try {
       if (editingStaff) {
         const res = await axios.put(
-          `http://localhost:3008/customers/staff/${editingStaff}`,
+          `bookstall-92fl.vercel.app/customers/staff/${editingStaff}`,
           staffData
         );
         setStaffList(
@@ -94,7 +94,7 @@ const StaffRegistration = () => {
         setEditingStaff(null);
       } else {
         const res = await axios.post(
-          "http://localhost:3008/customers/register",
+          "bookstall-92fl.vercel.app/customers/register",
           staffData
         );
         setStaffList([...staffList, res.data.user]);
@@ -125,7 +125,7 @@ const StaffRegistration = () => {
 
   const handleDelete = async (id) => {
     try {
-      await axios.delete(`http://localhost:3008/customers/staff/${id}`);
+      await axios.delete(`bookstall-92fl.vercel.app/customers/staff/${id}`);
       setStaffList(staffList.filter((s) => s._id !== id));
       setFeedback({ type: "success", message: "Deleted" });
     } catch (error) {

@@ -155,7 +155,7 @@ const Login = ({ onLogin }) => {
     setLoading(true);
     try {
       const response = await axios.post(
-        "http://localhost:3008/customers/login",
+        "bookstall-92fl.vercel.app/customers/login",
         inputs
       );
       const { success, user, message } = response.data;

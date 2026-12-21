@@ -224,7 +224,7 @@ const Checkout = () => {
       const user = JSON.parse(localStorage.getItem("user"));
       const customerid = user._id;
 
-      const res = await axios.post("http://localhost:3008/orders", {
+      const res = await axios.post("bookstall-92fl.vercel.app/orders", {
         customerid,
         items: cartItems,
         totalAmount: subtotal,

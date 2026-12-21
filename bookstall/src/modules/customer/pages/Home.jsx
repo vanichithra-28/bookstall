@@ -20,7 +20,7 @@ const Home = ({ onView }) => {
   useEffect(() => {
     const fetchFeatured = async () => {
       try {
-        const res = await axios.get("http://localhost:3008/books/featured/list");
+        const res = await axios.get("bookstall-92fl.vercel.app/books/featured/list");
         setFeaturedBooks(res.data);
       } catch (err) {
         console.error("Error fetching featured books:", err);

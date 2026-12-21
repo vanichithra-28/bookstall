@@ -398,7 +398,7 @@ const Orders = () => {
         if (!user) return;
 
         const res = await axios.get(
-          `http://localhost:3008/orders/customer/${user._id}`
+          `bookstall-92fl.vercel.app/orders/customer/${user._id}`
         );
 
         setOrders(res.data);

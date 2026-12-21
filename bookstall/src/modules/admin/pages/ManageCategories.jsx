@@ -60,7 +60,7 @@ function ManageCategories() {
 
   const fetchCategories = async () => {
     try {
-      const response = await axios.get("http://localhost:3008/categories");
+      const response = await axios.get("bookstall-92fl.vercel.app/categories");
       setCategories(response.data);
     } catch (error) {
       console.error("Error fetching categories:", error);
@@ -77,12 +77,12 @@ function ManageCategories() {
 
     try {
       if (editId !== null) {
-        await axios.put(`http://localhost:3008/categories/${editId}`, {
+        await axios.put(`bookstall-92fl.vercel.app/categories/${editId}`, {
           name: categoryName,
         });
         setEditId(null);
       } else {
-        await axios.post("http://localhost:3008/categories", {
+        await axios.post("bookstall-92fl.vercel.app/categories", {
           name: categoryName,
         });
       }
@@ -104,7 +104,7 @@ function ManageCategories() {
   const handleDelete = async (id) => {
     if (window.confirm("Are you sure you want to delete this category?")) {
       try {
-        await axios.delete(`http://localhost:3008/categories/${id}`);
+        await axios.delete(`bookstall-92fl.vercel.app/categories/${id}`);
         fetchCategories();
       } catch (error) {
         console.error("Error deleting category:", error);
