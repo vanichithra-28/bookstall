@@ -4,8 +4,8 @@ import './App.css';
 import AdminRoutes from './modules/admin/AdminRoutes';
 import CustomerRoutes from './modules/customer/CustomerRoutes';
 import StaffRoutes from './modules/staff/StaffRoutes';
-import Login from './pages/Login';
-import Register from './pages/Register';
+import Login from './modules/customer/pages/Login';
+import Register from './modules/customer/pages/Register';
 
 // ProtectedRoute wrapper
 const ProtectedRoute = ({ role, allowedRoles, children }) => {

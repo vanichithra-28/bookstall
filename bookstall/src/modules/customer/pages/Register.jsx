@@ -1,4 +1,14 @@
-import { Box, Button, Container, TextField, Typography } from "@mui/material";
+import {
+  Box,
+  Button,
+  Container,
+  FormControl,
+  InputLabel,
+  MenuItem,
+  Select,
+  TextField,
+  Typography,
+} from "@mui/material";
 import axios from "axios";
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
@@ -10,32 +20,38 @@ const Register = () => {
     phonenumber: "",
     password: "",
     confirmpwd: "",
+    role: "customer",
   });
+  const [loading, setLoading] = useState(false);
 
   const navigate = useNavigate();
 
-  const inputHandler = (e) => {
-    setInputs({ ...inputs, [e.target.name]: e.target.value });
+  const inputHandler = (event) => {
+    setInputs({ ...inputs, [event.target.name]: event.target.value });
   };
 
-  const submitHandler = () => {
-
-    // password validation
+  const submitHandler = async (event) => {
+    event.preventDefault();
     if (inputs.password !== inputs.confirmpwd) {
       alert("Passwords do not match");
       return;
     }
 
-    axios
-      .post("https://bookstall-92fl.vercel.app/", inputs)
-      .then((res) => {
-        console.log(res);
-        alert("Registration successful");
-        navigate("/");
-      })
-      .catch((err) => {
-        console.log(err);
-      });
+    setLoading(true);
+    try {
+      const { username, email, phonenumber, password, role } = inputs;
+      const response = await axios.post(
+        "https://bookstall-92fl.vercel.app/customers/register",
+        { username, email, phonenumber, password, role }
+      );
+      alert(response.data.message || "Registration successful. Please log in.");
+      navigate("/login");
+    } catch (error) {
+      console.error("Registration error:", error);
+      alert(error.response?.data?.message || "Registration failed");
+    } finally {
+      setLoading(false);
+    }
   };
 
   return (
@@ -48,7 +64,7 @@ const Register = () => {
       }}
     >
       <Container maxWidth="sm">
-        <Box sx={{ mt: 1 }}>
+        <Box component="form" onSubmit={submitHandler} sx={{ mt: 1 }}>
           <Box sx={{ textAlign: "center", mb: 5 }}>
             <Typography
               variant="h3"
@@ -57,12 +73,29 @@ const Register = () => {
               Join Us
             </Typography>
             <Typography sx={{ color: "#a0522d", fontSize: "1rem" }}>
-              Create your bookstall account
+              Create your {inputs.role} account
             </Typography>
           </Box>
 
+          <FormControl fullWidth variant="standard" sx={{ mt: 2 }}>
+            <InputLabel id="registration-role-label">Register as</InputLabel>
+            <Select
+              labelId="registration-role-label"
+              id="registration-role"
+              name="role"
+              value={inputs.role}
+              label="Register as"
+              onChange={inputHandler}
+              disabled={loading}
+            >
+              <MenuItem value="customer">Customer</MenuItem>
+              <MenuItem value="staff">Staff</MenuItem>
+            </Select>
+          </FormControl>
+
           <TextField
             fullWidth
+            required
             name="username"
             label="Username"
             variant="standard"
@@ -73,6 +106,7 @@ const Register = () => {
 
           <TextField
             fullWidth
+            required
             name="email"
             label="Email"
             variant="standard"
@@ -83,6 +117,7 @@ const Register = () => {
 
           <TextField
             fullWidth
+            required
             name="phonenumber"
             label="Phone Number"
             variant="standard"
@@ -93,6 +128,7 @@ const Register = () => {
 
           <TextField
             fullWidth
+            required
             name="password"
             label="Password"
             type="password"
@@ -104,6 +140,7 @@ const Register = () => {
 
           <TextField
             fullWidth
+            required
             name="confirmpwd"
             label="Confirm Password"
             type="password"
@@ -115,7 +152,9 @@ const Register = () => {
 
           <Button
             fullWidth
+            type="submit"
             variant="contained"
+            disabled={loading}
             sx={{
               mt: 5,
               py: 1.2,
@@ -129,9 +168,8 @@ const Register = () => {
                 backgroundColor: "#a0522d",
               },
             }}
-            onClick={submitHandler}
           >
-            Create Account
+            {loading ? "Creating Account..." : "Create Account"}
           </Button>
 
           <Typography sx={{ mt: 4, textAlign: "center", color: "#666" }}>
