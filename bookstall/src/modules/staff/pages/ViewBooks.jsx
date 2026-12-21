@@ -51,8 +51,8 @@ function ViewBooks() {
     const fetchData = async () => {
       try {
         const [booksRes, categoriesRes] = await Promise.all([
-          fetch("bookstall-92fl.vercel.app/books"),
-          fetch("bookstall-92fl.vercel.app/categories"),
+          fetch("https://bookstall-92fl.vercel.app/books"),
+          fetch("https://bookstall-92fl.vercel.app/categories"),
         ]);
 
         if (!booksRes.ok || !categoriesRes.ok) {

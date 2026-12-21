@@ -34,14 +34,14 @@ function ManageBooks() {
   
   useEffect(() => {
     const fetchBooks = async () => {
-      const res = await axios.get("bookstall-92fl.vercel.app/books");
+      const res = await axios.get("https://bookstall-92fl.vercel.app/books");
       setBooks(Array.isArray(res.data) ? res.data : res.data.data || []);
     };
 
 
 
     const fetchCategories = async () => {
-      const res = await axios.get("bookstall-92fl.vercel.app/categories");
+      const res = await axios.get("https://bookstall-92fl.vercel.app/categories");
       setCategories(res.data);
     };
 
@@ -68,7 +68,7 @@ function ManageBooks() {
 
     if (editId) {
 
-      await axios.put(`bookstall-92fl.vercel.app/books/${editId}`, bookData);
+      await axios.put(`https://bookstall-92fl.vercel.app/books/${editId}`, bookData);
 
       setBooks(
         books.map((b) =>
@@ -80,7 +80,7 @@ function ManageBooks() {
 
     } else {
 
-      const res = await axios.post("bookstall-92fl.vercel.app/books", bookData);
+      const res = await axios.post("https://bookstall-92fl.vercel.app/books", bookData);
 
       setBooks([...books, res.data.data]);
 
@@ -96,7 +96,7 @@ function ManageBooks() {
 
  const handleDelete = async (id) => {
   try {
-    await axios.delete(`bookstall-92fl.vercel.app/books/${id}`);
+    await axios.delete(`https://bookstall-92fl.vercel.app/books/${id}`);
     setBooks(books.filter((b) => b._id !== id && b.id !== id));
   } catch (err) {
     console.error("Delete failed:", err.response?.data || err.message);

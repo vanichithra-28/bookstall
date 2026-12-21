@@ -45,7 +45,7 @@ function AdminDashboard() {
   useEffect(() => {
     const fetchStats = async () => {
       try {
-        const res = await axios.get("bookstall-92fl.vercel.app/admin/stats");
+        const res = await axios.get("https://https://bookstall-92fl.vercel.app/admin/stats");
         if (res.data.success) {
           setBooksCount(res.data.booksCount);
           setCategoriesCount(res.data.categoriesCount);

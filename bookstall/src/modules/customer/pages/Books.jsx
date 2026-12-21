@@ -23,8 +23,8 @@ const Booklist = () => {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const bookRes = await axios.get(`bookstall-92fl.vercel.app/books/${id}`);
-        const catRes = await axios.get(`bookstall-92fl.vercel.app/categories`);
+        const bookRes = await axios.get(`https://bookstall-92fl.vercel.app/books/${id}`);
+        const catRes = await axios.get(`https://bookstall-92fl.vercel.app/categories`);
 
         setBook(bookRes.data);
         setCategories(catRes.data);
@@ -49,7 +49,7 @@ const handleAddToCart = async () => {
     const user = JSON.parse(localStorage.getItem("user"));  
     const customerid = user._id;   // logged-in user id
 
-    await axios.post("bookstall-92fl.vercel.app/cart/add", {
+    await axios.post("https://bookstall-92fl.vercel.app/cart/add", {
       bookId: book._id,
       bookname: book.name,
       price: book.price,       // ✅ send price instead of total_price

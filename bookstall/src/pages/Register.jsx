@@ -134,7 +134,7 @@ const Register = () => {
       };
 
       const response = await axios.post(
-        "bookstall-92fl.vercel.app/customers/register",
+        "https://bookstall-92fl.vercel.app/customers/register",
         payload
       );
       alert(response.data.message || "Registration successful! Please login.");

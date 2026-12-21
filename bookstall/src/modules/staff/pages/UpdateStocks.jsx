@@ -78,10 +78,10 @@ function UpdateStock() {
   useEffect(() => {
     const fetchData = async () => {
       try {
-        const booksRes = await axios.get("bookstall-92fl.vercel.app/books");
+        const booksRes = await axios.get("https://bookstall-92fl.vercel.app/books");
         setBooks(booksRes.data);
 
-        const catRes = await axios.get("bookstall-92fl.vercel.app/categories");
+        const catRes = await axios.get("https://bookstall-92fl.vercel.app/categories");
         setCategories(catRes.data);
       } catch (err) {
         console.error("Error fetching data:", err);
@@ -103,11 +103,11 @@ function UpdateStock() {
         return;
       }
 
-      await axios.put(`bookstall-92fl.vercel.app/books/${bookId}`, {
+      await axios.put(`https://bookstall-92fl.vercel.app/books/${bookId}`, {
         stock: updatedValue,
       });
 
-      const refreshed = await axios.get("bookstall-92fl.vercel.app/books");
+      const refreshed = await axios.get("https://bookstall-92fl.vercel.app/books");
       setBooks(refreshed.data);
 
       setNewStock({ ...newStock, [bookId]: "" });

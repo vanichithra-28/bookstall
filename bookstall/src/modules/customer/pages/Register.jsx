@@ -27,7 +27,7 @@ const Register = () => {
     }
 
     axios
-      .post("bookstall-92fl.vercel.app/", inputs)
+      .post("https://bookstall-92fl.vercel.app/", inputs)
       .then((res) => {
         console.log(res);
         alert("Registration successful");

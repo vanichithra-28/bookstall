@@ -119,10 +119,10 @@ const Category = () => {
       try {
         setLoading(true);
 
-        const catRes = await axios.get("bookstall-92fl.vercel.app/categories");
+        const catRes = await axios.get("https://bookstall-92fl.vercel.app/categories");
         setCategories(catRes.data);
 
-        const booksRes = await axios.get("bookstall-92fl.vercel.app/books");
+        const booksRes = await axios.get("https://bookstall-92fl.vercel.app/books");
         setBooks(booksRes.data);
 
         setLoading(false);

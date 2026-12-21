@@ -58,7 +58,7 @@ function Sales() {
   useEffect(() => {
     const fetchSales = async () => {
       try {
-        const res = await axios.get("bookstall-92fl.vercel.app/sales");
+        const res = await axios.get("https://bookstall-92fl.vercel.app/sales");
         setSales(res.data);
       } catch (err) {
         console.error("Failed to fetch sales", err);

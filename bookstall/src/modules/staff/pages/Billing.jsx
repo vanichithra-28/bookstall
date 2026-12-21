@@ -83,8 +83,8 @@ function Billing() {
   const [showInvoice, setShowInvoice] = useState(false);
 
   useEffect(() => {
-    axios.get("bookstall-92fl.vercel.app/customers").then(res => setCustomers(res.data));
-    axios.get("bookstall-92fl.vercel.app/books").then(res => setBooks(res.data));
+    axios.get("https://bookstall-92fl.vercel.app/customers").then(res => setCustomers(res.data));
+    axios.get("https://bookstall-92fl.vercel.app/books").then(res => setBooks(res.data));
   }, []);
 
   const handleBookChange = (e) => {
